@@ -28,3 +28,11 @@ Local Storage: Storing user progress in the browser for continuity
 
 Responsive UI: Built to work seamlessly on both desktop and mobile devices
 
+Download and use the project : 
+   ```bash
+   git clone https://github.com/TalalAhmed011/Cv-builder.git
+   cd cv-builder
+JavaScript must be enabled in your browser.
+
+For exporting the CV as a PDF, you can extend this project using libraries like html2pdf.js or jsPDF (optional).
+Developed by Tallal Ahmed[software Engineer] 
