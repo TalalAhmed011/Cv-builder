@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html>
+    <head>
+            <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        {% block stylesheets %}
+        {% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+        <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+      
+    </head>
+    <body>
+      <div id="main-form-wrapper">
+    <form action="/civ" method="post" enctype="multipart/form-data">
+      <div class="appp main">
+
+        <!-- Progress bar -->
+        <div class="flex space-x-2 mb-4">
+          <div id="progress-1" class="w-1/4 h-1 rounded bg-bp"></div>
+          <div id="progress-2" class="w-1/4 h-1 rounded bg-bp"></div>
+          <div id="progress-3" class="w-1/4 h-1 rounded bg-bp"></div>
+          <div id="progress-4" class="w-1/4 h-1 rounded bg-bp"></div>
+          <div id="progress-5" class="w-1/4 h-1 rounded bg-bp"></div>
+          <div id="progress-6" class="w-1/4 h-1 rounded bg-bp"></div>
+        </div>
+
+
+
+        <!-- ------------------------------------------------------------------------------------------- -->
+        <div id="step-1" class="step-content">
+          <!-- Contact info heading -->
+          <div class="usection" style="text-align: center;">
+            <h1>Your Contact Information</h1>
+            <p>Please provide the information for the contact section of your resume.</p>
+          </div>
+          <!-- Contact form -->
+          <div class="formsection">
+            <h3>Contact Details</h3>
+            <div class="form-container">
+              <div class="form-group">
+                <input type="text" id="name" placeholder="First Name" />
+              </div>
+              <div class="form-group">
+                <input type="text" id="lastname" placeholder="Last Name" />
+              </div>
+              <div class="form-group">
+                <input type="email" id="email" placeholder="Email" />
+              </div>
+              <div class="form-group">
+                <input type="tel" id="phone" placeholder="Phone Number" />
+              </div>
+              <div class="form-group">
+                <input type="text" id="zip" placeholder="zip-code (Optional)" />
+              </div>
+              <div class="form-group">
+                <input type="text" id="city" placeholder="City" />
+              </div>
+            </div>
+            <div class="btn" style="display: flex; justify-content: flex-end; gap: 10px;">
+              <button type="button" onclick="goToPreviousStep()" style="
+             background-color: transparent;
+             color: black;
+             border: none;
+             padding: 8px 12px;
+             cursor: pointer;
+             transiition:none" onmouseover="this.style.border='1px solid black'"
+                onmouseout="this.style.border='none'">&lt; Back</button>
+              <button type="button" onclick="">Save</button>
+              <button type="button" onclick="goToNextStep()">Save ></button>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- -------------------------------------------------------------------------------------------------- -->
+        <div id="step-2" class="step-content">
+          <div class="usection" style="text-align: center;">
+            <h1>Your Education Details</h1>
+            <p>Please provide the information for the Education section of your resume.</p>
+          </div>
+          <div class="formsection">
+            <div class="header-with-icon">
+              <h3>Education Details</h3>
+              <span class="plus-box" onclick="addEducation()">+</span>
+            </div>
+            <div id="educationEntries">
+              <div class="form-container">
+                  <div class="form-group" style="width: 100%;">
+      <label for="degree">Degree Name</label>
+      <input type="text" name="degree[]" placeholder="e.g. Bachelor of Science" />
+    </div>
+                <div class="form-group">
+                  <label for="year">Year</label>
+                  <select name="year[]" class="year-select">
+                    <option value="">-Select Year-</option>
+                    <!-- Options will be added dynamically by JS -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="obtained">Obtained</label>
+                  <input type="number" name="obtained[]" placeholder="e.g. 420" min="0" step="1">
+                </div>
+                <div class="form-group">
+                  <label for="total">Total</label>
+                  <input type="number" name="total[]" placeholder="e.g. 500" min="0" step="1">
+                </div>
+                <div class="form-group">
+                  <label for="percent">%</label>
+                  <input type="number" name="percent[]" placeholder="e.g. 84%" min="0" max="100">
+                </div>
+                <div class="form-group">
+                  <label for="board">Board</label>
+                  <select name="board[]" style="width: 101.5%">
+                    <option value="" disabled selected>Select Board</option>
+                    <option value="CBSE">CBSE</option>
+                    <option value="BISE Lahore">BISE Lahore</option>
+                    <option value="BISE Karachi">BISE Karachi</option>
+                    <option value="FBISE">FBISE</option>
+                    <option value="Cambridge">Cambridge</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="educationFile">Upload Document</label>
+                  <input type="file" name="educationFile[]" accept=".pdf,.jpg,.jpeg,.png" />
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-btn save-btn" onclick="saveEducation()" style="margin-left: 15px;">Save
+              Record</button>
+            <hr style="margin: 2rem 0;">
+            <h3>Saved Records</h3>
+            <table class="saved-table" id="savedTable">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Obtained</th>
+                  <th>Total</th>
+                  <th>%</th>
+                  <th>Board</th>
+                  <th>File</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <tr class="placeholder-row">
+                  <td colspan="7" style="text-align: center; color: #888; font-style: italic;">
+                    No certificate records added yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="btn" style="display: flex; justify-content: flex-end; gap: 10px;">
+              <button type="button" onclick="goToPreviousStep()" style="
+         background-color: transparent;
+         color: black;
+         border: none;
+         padding: 8px 12px;
+         cursor: pointer;
+         transition: none" onmouseover="this.style.border='1px solid black'" onmouseout="this.style.border='none'">
+                &lt; Back
+              </button>
+              <button type="button" style="font-size: 16px; background-color: #e7e7e7; color: black">⬇</button>
+              <button type="button" onclick="goToNextStep()">Save &gt;</button>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+        <!-- ------------------------------------------------------------------------------------------------- -->
+        <div id="step-3" class="step-content">
+          <div class="usection" style="text-align: center;">
+            <h1>Your Experience Details</h1>
+            <p>Please provide the information for the Work Experience section of your resume.</p>
+          </div>
+          <div class="formsection">
+            <div class="header-with-icon">
+              <h3>Work Experience</h3>
+
+            </div>
+            <!-- Experience Form -->
+            <div id="experience-form-fields" style="display: none;">
+              <div class="form-container">
+                <!-- Job Title -->
+                <div class="form-group form-group-full">
+                  <input type="text" id="jobtitle" placeholder="Role/Job Title" style="width: 99%;" />
+                </div>
+                <!-- Checkbox under Job Title -->
+                <div class="form-group form-group-full flex">
+                  <label>
+                    Currently Working Here
+                  </label>
+                  <input style="margin-left:-29%;margin-top: -21px;" type="checkbox" id="checkbox" />
+                </div>
+                <!-- Company -->
+                <div class="form-group form-group-half">
+                  <input type="text" id="Company" placeholder="Company" />
+                </div>
+                <!-- Location -->
+                <div class="form-group form-group-half">
+                  <input type="text" id="location" placeholder="Location" />
+                </div>
+                <!-- Country -->
+                <div class="form-group form-group-half">
+                  <input type="text" id="country" placeholder="Country" />
+                </div>
+                <div class="form-group form-group-half">
+                  <input type="text" id="Department" placeholder="Department" />
+                </div>
+                <!-- Start Month -->
+                <div class="form-group">
+                  <label style="margin:1%">Start Date</label>
+                  <input type="date" name="experiencestartdate[]" id="experience-start-date">
+                </div>
+                <div class="form-group">
+                  <label style="margin:1%">End date</label>
+                  <input type="date" name="experiencestartdate[]" id="experience-end-date" placeholder="Start Date">
+                </div>
+                <!-- Description -->
+                <div class="form-group form-group-full">
+                  <textarea id="message" placeholder="Job Description or Achievements"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="experienceFile">Upload Experience Document</label>
+                <input type="file" id="experienceFile">
+                </div>
+
+              </div>
+              <!-- Save Button -->
+              <div style="text-align: right; margin-top: 10px;">
+                <button type="button" onclick="saveExperience()" style="
+    padding: 6px 14px;
+    background-color: #094da0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  ">
+                  Save Experience
+                </button>
+              </div>
+              <table class="saved-table" id="experienceTable" style="margin-top: 1.5rem;">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Country</th>
+                    <th>Department</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Current</th>
+                    <th>Description</th>
+                    <th>Document</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="placeholder-row">
+                    <td colspan="11" style="text-align: center; color: #888; font-style: italic;">
+                      No experience records added yet.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+
+            <!-- Placeholder if no experience yet -->
+            <div class="expform" id="experience-placeholder">
+              <h1>This Section is Empty</h1>
+              <p>Please provide the information for the Work Experience section of your resume.</p>
+              <button type="button" id="addnewform" onclick="showExperienceForm()">
+                <span class="plus-box">+</span>
+                <span style="position: relative; top: -2px;">Add Item</span>
+              </button>
+            </div>
+
+            <div class="btn" style="display: flex; justify-content: flex-end; gap: 10px;">
+              <button type="button" onclick="goToPreviousStep()" style="
+         background-color: transparent;
+         color: black;
+         border: none;
+         padding: 8px 12px;
+         cursor: pointer;
+         transition: none" onmouseover="this.style.border='1px solid black'" onmouseout="this.style.border='none'">
+                &lt; Back
+              </button>
+              <button type="button" style="font-size: 16px; background-color: #e7e7e7; color: black">⬇</button>
+              <button type="button" onclick="goToNextStep()">Save &gt;</button>
+            </div>
+          </div>
+        </div>
+
+
+
+
+        <!-- ----------------------------------------------------------------------------------------------- -->
+        <div id="step-4" class="step-content">
+          <div class="usection" style="text-align: center;">
+            <h1>Your Certification Details</h1>
+            <p>Please provide the information of the certificates you own.</p>
+          </div>
+          <div class="formsection">
+            <div class="header-with-icon">
+              <h3>Certificates</h3>
+            </div>
+            <div class="form-container">
+              <div class="form-group">
+                <input type="text" id="title" placeholder="Title" />
+              </div>
+              <div class="form-group">
+                <input type="text" id="Organization Name" placeholder="Organization Name" />
+              </div>
+              <div class="form-group">
+                <input type="text" id="Location" placeholder="Location" />
+              </div>
+              <div class="form-group">
+                <input type="date" name="certificateDate[]" id="certificateDate">
+              </div>
+              <div class="form-group">
+                <textarea name="certificateDescription[]" id="certificateDescription" rows="4"
+                  placeholder="Completed 6-week training in Electrical Safety Procedures including lockout/tagout and arc flash safety."></textarea>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="certificateFile" style="padding:10px;    width: 100%;">Upload Certificate</label>
+              <input type="file" id="certificateFile" name="certificateFile[]" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+            <!-- Save Button -->
+            <div style="text-align: right; margin-top: 0px;">
+              <button type="button" onclick="saveCertificate()" style="width: 112px;">Save Certificate</button>
+            </div>
+            <!-- Certificate Table -->
+            <div style="margin-top: 0px;">
+              <table class="saved-table" id="certificateTable">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Organization</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>File</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="placeholder-row">
+                    <td colspan="7" style="text-align: center; color: #888; font-style: italic;">
+                      No certificate records added yet.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="btn" style="display: flex; justify-content: flex-end; gap: 10px;">
+              <button type="button" onclick="goToPreviousStep()" style="
+         background-color: transparent;
+         color: black;
+         border: none;
+         padding: 8px 12px;
+         cursor: pointer;
+         transition: none" onmouseover="this.style.border='1px solid black'" onmouseout="this.style.border='none'">
+                &lt; Back
+              </button>
+              <button type="button" style="font-size: 16px; background-color: #e7e7e7; color: black">⬇</button>
+              <button type="button" onclick="goToNextStep()">Save &gt;</button>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+        <!-- --------------------------------------------------------------------------------------------------- -->
+        <div id="step-5" class="step-content">
+          <div class="usection" style="text-align: center;">
+            <h1>Your Skills</h1>
+            <p>Please add your skills.</p>
+          </div>
+          <div class="formsection">
+            <div class="header-with-icon">
+              <h3>Skills</h3>
+            </div>
+            <div class="form-container">
+              <div class="form-group">
+                <div class="skills-box" id="selectedSkills" onclick="focusSearch()"></div>
+                <div class="dropdown">
+                  <input type="text" id="skillSearch" class="search-skill" placeholder="Type to search skills..."
+                    oninput="filterSkills()" onfocus="showDropdown()">
+                  <div id="skillList" class="dropdown-list"></div>
+                </div>
+              </div>
+            </div>
+            <div class="btn" style="display: flex; justify-content: flex-end; gap: 10px;">
+              <button type="button" onclick="goToPreviousStep()"
+                style="background-color: transparent; color: black; border: none; padding: 8px 12px; cursor: pointer;"
+                onmouseover="this.style.border='1px solid black'" onmouseout="this.style.border='none'">
+                &lt; Back
+              </button>
+              <button type="button" style="font-size: 16px; background-color: #e7e7e7; color: black">⬇</button>
+              <button type="button" onclick="saveContactInfo(); goToNextStep()">Save & Proceed to CV Preview</button>
+
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ---------------------------------------------------------------------------------- -->
+<div id="step-6" style="display: none;">
+  <h2>CV Preview</h2>
+  <div id="cv-preview-container" class="cv-preview">
+    <div id="cv-preview" style="display: none; padding: 20px; border: 1px solid #ccc; background: #f9f9f9;">
+      <h2>CV Preview</h2>
+      <div id="cv-content"></div>
+    </div>
+  </div>
+
+<button onclick="downloadCVAsPDF()">⬇ Download CV</button>
+
+
+  <div class="btn" style="display: flex; justify-content: flex-end; gap: 10px;">
+    <button type="button" onclick="goToPreviousStep()" style="
+       background-color: transparent;
+       color: black;
+       border: none;
+       padding: 8px 12px;
+       cursor: pointer;
+       transition: none"
+       onmouseover="this.style.border='1px solid black'"
+       onmouseout="this.style.border='none'">
+      &lt; Back
+    </button>
+    <button type="button" style="font-size: 16px; background-color: #e7e7e7; color: black">⬇</button>
+  </div>
+</div>
+
+        </div>
+
+      </div>
+    </form>
+
+
+
+
+
+
+
+  </div>
+    </body>
+</html>

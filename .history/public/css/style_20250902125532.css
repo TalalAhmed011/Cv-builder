@@ -1,0 +1,848 @@
+  <style>
+     html, body {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+   #main-form-wrapper {
+  flex: 1;
+  padding: 20px;
+  background-color: #f0f0f0;
+}
+
+    .sidebar-close #main-form-wrapper {
+      transform:translateX(-19%);
+      width: 97%;
+     
+    }
+
+    #main-form-wrapper body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      background-color: grey;
+    }
+
+    #main-form-wrapper div {
+      padding: 6px;
+      margin: 2px;
+      border-radius: 10px;
+    }
+
+    #main-form-wrapper form {
+      display: grid;
+      gap: 20px;
+    }
+
+    /* Section Containers */
+    #main-form-wrapper .usection,
+    #main-form-wrapper .formsection {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #main-form-wrapper .formsection {
+      background-color: white;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #main-form-wrapper .form-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      padding: 1px;
+      justify-content: space-between;
+    }
+
+    #main-form-wrapper .form-group {
+      display: flex;
+      padding: 2px;
+      flex-direction: column;
+      flex: 1 1 calc(50% - 15px);
+    }
+
+    #main-form-wrapper .form-group-full {
+      flex: 1 1 100%;
+    }
+
+    #main-form-wrapper .form-group-half {
+      width: 45%;
+    }
+
+    #main-form-wrapper input,
+    #main-form-wrapper select,
+    #main-form-wrapper textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      background-color: white;
+      font-family: inherit;
+    }
+
+    #main-form-wrapper input,
+    #main-form-wrapper select {
+      width: 99%;
+    }
+
+    #main-form-wrapper textarea {
+      width: 99.5%;
+      height: 100px;
+      resize: none;
+    }
+
+    /* Focus Styles */
+    #main-form-wrapper input:focus,
+    #main-form-wrapper select:focus,
+    #main-form-wrapper textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Buttons */
+    #main-form-wrapper button {
+      display: block;
+      padding: 10px;
+      font-size: 13px;
+      background-color: #094da0;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 13px;
+      min-width: 50px;
+  max-width: 150px;
+  width: 20%;
+    }
+
+    #main-form-wrapper button:hover {
+      background-color: #094da0;
+      transform: scale(0.96);
+    }
+
+    /* Progress Bar */
+    #main-form-wrapper .flex {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    #main-form-wrapper .w-1/4 {
+      width: 20%;
+      height: 12px;
+      border-radius: 4px;
+    }
+
+    #main-form-wrapper .bg-active {
+      background-color: #094da0;
+    }
+
+    #main-form-wrapper .bg-complete {
+      background-color: #094da087;
+    }
+
+    #main-form-wrapper .bg-bp {
+      background-color: #ccc;
+    }
+
+    /* Step Visibility */
+    #main-form-wrapper .step-content {
+      display: none;
+    }
+
+    /* Header with Icon */
+    #main-form-wrapper .header-with-icon {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #main-form-wrapper .plus-box {
+      width: 22px;
+      height: 25px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #094da0;
+      text-align: center;
+      line-height: 21px;
+      font-size: 20px;
+      cursor: pointer;
+      border: solid;
+    }
+
+    /* Experience Placeholder */
+    #main-form-wrapper .expform {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #ebebeb;
+      width: 96%;
+      padding: 14px;
+    }
+
+    #main-form-wrapper #addnewform {
+      width: auto;
+    }
+
+    /* Dropdowns */
+
+
+    #main-form-wrapper .select-wrapper select {
+      width: 106%;
+      padding: 12px;
+      padding-right: 43px;
+      cursor: pointer;
+    }
+
+    #main-form-wrapper .select-wrapper::after {
+      content: '▼';
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 14px;
+      color: #555;
+    }
+
+    #main-form-wrapper .dropdown-row {
+      display: flex;
+      gap: 13px;
+      margin: -14px;
+      flex-wrap: nowrap;
+    }
+
+    /* Education Buttons and Table */
+    #main-form-wrapper .add-btn {
+      padding: 5.5px 4px;
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #main-form-wrapper .add-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    #main-form-wrapper .save-btn {
+      background-color: #094da0;
+    }
+
+    #main-form-wrapper .save-btn:hover {
+      background-color: rgba(9, 77, 160, 0.53);
+    }
+
+    #main-form-wrapper .saved-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      border: 2px solid #e5e7eb;
+    }
+
+
+    #main-form-wrapper .saved-table td {
+      border: 1px solid #e5e7eb;
+      padding: 2px 6px;
+      text-align: center;
+      font-size: 0.85rem;
+      height: 32px;
+      line-height: 1.2;
+    }
+
+    #main-form-wrapper .saved-table td:last-child {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: -1px;
+    }
+
+
+    #main-form-wrapper .saved-table th {
+      background-color: #094da06e;
+      padding: 12px;
+      color: #111827;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+    }
+
+    #main-form-wrapper .remove-entry {
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #060606;
+      background: white;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      width: 24px;
+      height: 26px;
+      border: black solid 1.5px;
+      padding: 0;
+      margin-bottom: 10px;
+    }
+
+    #main-form-wrapper .remove-entry:hover {
+      background: #094da06e;
+    }
+
+    #main-form-wrapper .edit-btn {
+      background-color: white;
+      width: 32px;
+      color: black;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      border: black solid 0.5px;
+    }
+
+    #main-form-wrapper .edit-btn:hover {
+      background-color: #094da06e;
+    }
+
+    #main-form-wrapper .placeholder-row td {
+      display: table-cell !important;
+    }
+
+    /* divider */
+    #main-form-wrapper .divider .remove-form-btn:hover {
+      background: none;
+      color: inherit;
+      border: none;
+      box-shadow: none;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    #main-form-wrapper .divider {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #8989898a;
+      padding: 0px 26px;
+      margin: 11px 7px 11px 6px;
+      font-weight: bold;
+      border-left: 4px solid #000000;
+      border-radius: 4px;
+      height: 31px;
+      width: 93%;
+    }
+
+    #main-form-wrapper .divider span {
+      color: #444;
+      font-size: 15px;
+    }
+
+    #main-form-wrapper .remove-form-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      color: #060606;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      margin: 0px -16px 0px 0px;
+      padding: 9px 12px 8px 6px;
+      width: 0px;
+      height: 0px;
+    }
+
+    #main-form-wrapper .remove-form-btn:hover {
+      color: #094da057;
+    }
+
+    #main-form-wrapper #educationEntries .form-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-end;
+    }
+
+    #main-form-wrapper #educationEntries .form-group {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    /* certificate sttyling */
+
+    #main-form-wrapper .form-group input[type="file"] {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 99%;
+      background-color: #fff;
+    }
+
+
+    /* skills styling */
+    #main-form-wrapper .skills-box {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 11px;
+      min-height: 33px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: #fff;
+      cursor: text;
+    }
+
+    #main-form-wrapper .skill-tag {
+      background-color: #e5e5e5;
+      color: #020202;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    #main-form-wrapper .skill-tag i {
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    #main-form-wrapper .search-skill {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px;
+      font-size: 17px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    #main-form-wrapper .dropdown {
+      position: relative;
+    }
+
+    #main-form-wrapper .dropdown-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1px solid #ccc;
+      max-height: 150px;
+      overflow-y: auto;
+      z-index: 10;
+      display: none;
+    }
+
+    #main-form-wrapper .dropdown-list div {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    #main-form-wrapper .dropdown-list div:hover {
+      background-color: rgb(101, 111, 247);
+      color: white;
+    }
+
+
+    #cv-preview {
+      background: #fff;
+      padding: 30px;
+      margin-top: 30px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-family: "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    #cv-preview h1 {
+      font-size: 28px;
+      margin-bottom: 0;
+    }
+
+    #cv-preview p {
+      font-size: 14px;
+      color: #333;
+      margin-top: 4px;
+    }
+
+    #cv-preview h3 {
+      border-bottom: 1px solid #eee;
+      padding-bottom: 4px;
+      margin-top: 20px;
+    }
+
+    #cv-preview ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    #cv-preview li {
+      margin-bottom: 8px;
+    }
+
+    /* -----------------------media querries--------------------- */
+    /* === Mobile: up to 767px === */
+@media (max-width: 767px) {
+  #main-form-wrapper {
+    margin-left: 0;
+    width: 100%;
+    padding: 10px;
+  }
+
+  .form-container,
+  .dropdown-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-group,
+  .form-group-half,
+  .form-group-full {
+    width: 100% !important;
+    flex: 1 1 100%;
+  }
+
+  #main-form-wrapper input,
+  #main-form-wrapper select,
+  #main-form-wrapper textarea {
+    width: 100% !important;
+    padding: 8px;
+  }
+
+  #main-form-wrapper button {
+    width: 100% !important;
+    font-size: 15px;
+  }
+
+  .btn {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .saved-table {
+    font-size: 12px;
+    overflow-x: auto;
+    display: block;
+  }
+
+  #cv-preview {
+    padding: 15px;
+  }
+
+  #cv-preview h1 {
+    font-size: 22px;
+  }
+
+  #main-form-wrapper .usection {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  #main-form-wrapper .usection h1,
+  #main-form-wrapper .usection h2,
+  #main-form-wrapper .usection h3 {
+    font-size: 20px;
+  }
+
+  #main-form-wrapper .usection p {
+    font-size: 14px;
+  }
+}
+
+
+/* === Tablet: 768px to 1024px === */
+@media (min-width: 768px) and (max-width: 1024px) {
+  #main-form-wrapper {
+    margin-left: 180px;
+    width: calc(100% - 180px);
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  .div.usection,
+  .div.formsection {
+    flex-direction: column;
+    
+    min-width: 70%;
+  }
+
+  
+  html, body {
+    overflow-x: hidden;
+  }
+}
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  padding-left: 20px;
+}
+
+
+.skills-list li {
+  flex: 0 0 30%; /* Each item takes ~30% of row */
+  min-width: 150px;
+}
+
+/* ------------------header&sidebar----------------- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* Flexbox Container for Layout */
+#container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+/* Header Styling */
+#cv-header {
+  background-color: #6385d4ff;
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+#cv-header .header-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#cv-header .header-icon {
+  font-size: 32px;
+  user-select: none;
+}
+
+#cv-header h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+#cv-header .header-subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-top: 8px;
+  color: #d1e4ff;
+  text-align: center; /* Horizontally center the subtitle */
+}
+
+/* Main Layout Flex */
+
+/* Sidebar */
+#cv-sidebar {
+  width: 220px;
+  background-color: #f8f9fa;
+  padding: 20px;
+  box-shadow: 2px 0px 8px rgba(0, 0, 0, 0.1);
+  height: 100vh; /* Force full viewport height */
+  position: sticky;
+  top: 0;
+  overflow-y: auto; /* Scroll if content overflows */
+}
+
+
+#cv-sidebar h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #333;
+}
+
+#cv-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+#cv-sidebar ul li {
+  margin: 10px 0;
+}
+
+
+  #cv-sidebar ul li a {
+  display: Block;
+  padding: 5px 10px;
+  background-color: #e8efff;
+  border-radius: 6px;
+  color: #094da0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+
+
+#cv-sidebar ul li a:hover {
+background-color: #094da0;
+  color: white;
+  transform: translateX(4px);}
+
+
+
+#main-content {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+
+/* -----------------previe------------ */
+/* Container styling */
+#cv-preview {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem 3rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  line-height: 1.6;
+  display: none; /* default hidden */
+}
+
+/* Name */
+#cv-preview h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #0a47a1;
+  margin-bottom: 0.2rem;
+}
+
+#cv-preview h2 span {
+  border-bottom: 3px solid #0a47a1;
+  padding-bottom: 0.1rem;
+}
+
+/* Contact info */
+#cv-preview p {
+  font-size: 1rem;
+  margin: 0.3rem 0;
+  color: #555;
+}
+
+#cv-preview p strong {
+  color: #0a47a1;
+  width: 80px;
+  display: inline-block;
+}
+
+/* Section Headings */
+#cv-preview h3 {
+  font-size: 1.6rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #0a47a1;
+  border-bottom: 2px solid #0a47a1;
+  padding-bottom: 0.3rem;
+}
+
+/* Lists */
+#cv-preview ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+#cv-preview ul.skills-list {
+  list-style-type: disc;     /* Bullet points */
+  padding-left: 1.5rem;      /* Indent for bullets */
+  display: block;            /* Ensure vertical layout */
+}
+
+#cv-preview ul.skills-list li {
+  display: list-item;        /* Keep list item behavior */
+  background: none;          /* Remove badge styling */
+  padding: 0;                /* No padding */
+  border-radius: 0;          /* No rounded edges */
+  margin: 0.3rem 0;          /* Space between items */
+  color: #000;               /* Professional black text */
+  font-size: 1rem;           /* Consistent font size */
+}
+
+
+/* Experience and Certificate List Items */
+#cv-preview ul li {
+  margin-bottom: 0.2rem;
+  font-size: 1rem;
+  color: #444;
+}
+
+#cv-preview ul li strong {
+  font-weight: 700;
+  color: #0a47a1;
+}
+
+#cv-preview ul li em {
+  font-style: italic;
+  color: #666;
+}
+
+#cv-preview ul li span {
+  display: block;
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.2rem;
+  margin-bottom: 0.4rem;
+}
+#cv-preview ul li p.description {
+  margin-top: 0.3rem;    /* small gap */
+  margin-bottom: 0.7rem; /* space after description */
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+
+/* File links inside list items */
+#cv-preview ul li a {
+  color: #0a47a1;
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+  transition: border-color 0.3s;
+}
+
+#cv-preview ul li a:hover {
+  border-bottom-color: #0a47a1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  #cv-preview {
+    padding: 1.5rem 1.5rem;
+    margin: 1rem;
+  }
+  #cv-preview h2 {
+    font-size: 1.8rem;
+  }
+  #cv-preview h3 {
+    font-size: 1.3rem;
+  }
+  #cv-preview ul.skills-list {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,25 @@
+# Symfony standard directories
+/vendor/
+/var/
+/node_modules/
+
+# dotenv
+.env
+.env.local
+.env.*.local
+
+# Symfony cache and logs
+/var/cache/
+/var/log/
+
+/public/bundles/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
